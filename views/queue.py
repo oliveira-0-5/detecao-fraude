@@ -86,15 +86,31 @@ with left:
         f'{counts.get("Médio", 0)} médio · {counts.get("Baixo", 0)} baixo</div>',
         unsafe_allow_html=True,
     )
+    visible = filtered.head(state.shown)
+    # Reviewed alerts: green tint if the decision was right, red if wrong
+    # (the selected alert keeps its blue highlight).
+    tints = []
+    for row in visible.itertuples():
+        done = state.decisions.get(row.tx_id)
+        if done and row.tx_id != state.selected:
+            is_correct = (done == "fraude") == (row.isFraud == 1)
+            css = ("background:#ecfdf3!important;border-color:#86d5a6!important" if is_correct
+                   else "background:#fef3f2!important;border-color:#f4a8a1!important")
+            tints.append(f".st-key-tx_{row.tx_id} button {{{css}}}")
+    if tints:
+        st.html(f"<style>{''.join(tints)}</style>")
+
     with st.container(height=640, border=False, key="queue"):
-        for row in filtered.head(state.shown).itertuples():
+        for row in visible.itertuples():
             done = state.decisions.get(row.tx_id)
-            status = {"fraude": " · marcado fraude", "legitima": " · marcado legítimo"}.get(
-                done, "")
+            status = ""
+            if done:
+                is_correct = (done == "fraude") == (row.isFraud == 1)
+                status = ("  :green[:material/check_circle:]" if is_correct
+                          else "  :red[:material/cancel:]")
             st.button(
                 f":{RISK_COLOR[row.level]}[●] **{fmt_percent(row.score, 0)}** · "
-                f"{int(row.hour):02d}h · {row.type} · {fmt_number(row.amount)}"
-                f":gray[{status}]",
+                f"{int(row.hour):02d}h · {row.type} · {fmt_number(row.amount)}{status}",
                 key=f"tx_{row.tx_id}",
                 on_click=select, args=(row.tx_id,),
                 type="primary" if row.tx_id == state.selected else "secondary",

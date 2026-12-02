@@ -46,6 +46,10 @@ def test_queue_shows_reasons_and_decision_reveals_answer() -> None:
     assert not at.exception
     assert not at.success and not at.error
     assert at.button(key="decide_fraud")  # next alert is still undecided
+    # The reviewed alert in the queue shows a tick (right) or a cross (wrong).
+    reviewed = [b for b in at.button if b.key and b.key.startswith("tx_")
+                and (":material/check_circle:" in b.label or ":material/cancel:" in b.label)]
+    assert len(reviewed) == 1
 
 
 def test_config_default_matches_report_and_capacity_changes_it() -> None:
