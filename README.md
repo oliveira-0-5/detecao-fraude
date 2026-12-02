@@ -135,16 +135,21 @@ Os detalhes estão em [reports/explicabilidade.md](reports/explicabilidade.md).
 
 ## 6. Dashboard
 
-O código está em [app.py](app.py) e corre sobre os 3 dias de teste. Está organizado em três separadores, um por tarefa:
-- **🚨 Rever alertas** (o trabalho do analista):
-  - a fila do dia, ordenada por risco (alto, médio ou baixo);
-  - ao clicar num alerta, aparecem as razões em linguagem simples, com a força de cada uma ("impacto forte"), e o que baixa o risco;
-  - o analista decide "fraude" ou "falso alerta", e só então a resposta do dataset é revelada.
-- **⚙️ Configurar sistema** (a decisão de gestão):
+O ponto de entrada é [app.py](app.py) e as páginas estão em [views/](views/). Corre sobre os 3 dias de teste e tem três páginas:
+- **Início:** explica o projeto e a aplicação a quem chega sem contexto. Tem os resultados principais, "como funciona" em 4 passos, como usar cada página e as limitações.
+- **Fila de alertas** (o trabalho do analista):
+  - os alertas do dia, ordenados por risco (alto, médio ou baixo);
+  - ao clicar num alerta, aparecem as razões em linguagem simples, com a força de cada uma ("forte", "moderado", "ligeiro"), e o que baixa o risco;
+  - o analista confirma "fraude" ou "falso alerta", e só então a resposta do dataset é revelada.
+- **Configuração** (a decisão de gestão):
   - a pergunta é *"quantos alertas consegue a equipa rever por dia?"*, e não uma probabilidade abstrata;
   - mostra em tempo real as fraudes apanhadas, quantos alertas são mesmo fraude e o custo estimado;
   - o ★ marca o ponto de custo mínimo, escolhido na validação, e os custos são editáveis.
-- **ℹ️ Como funciona:** dados, modelo e limitações, em linguagem simples.
+
+| Início | Configuração |
+|---|---|
+| ![Início](reports/figures/12_dashboard_inicio.png) | ![Configuração](reports/figures/13_dashboard_configuracao.png) |
+
 - **Leve por construção:** os valores SHAP são pré-calculados ([export_app_data.py](src/fraud_detection/export_app_data.py)). A app só lê 3,8 MB de ficheiros Parquet, sem carregar o modelo nem o SHAP, por isso cabe facilmente no limite de cerca de 1 GB do Streamlit Community Cloud.
 
 ## 7. Limitações
@@ -205,7 +210,9 @@ uv run pytest                                     # 50 testes
 ## Estrutura
 
 ```
-app.py                    dashboard Streamlit
+app.py                    dashboard Streamlit (navegação)
+views/                    páginas: início, fila de alertas, configuração
+.streamlit/config.toml    tema do dashboard
 app_data/                 dados pré-calculados do dashboard (3,8 MB)
 notebooks/01_eda.ipynb    análise exploratória e auditoria de leakage
 src/fraud_detection/
