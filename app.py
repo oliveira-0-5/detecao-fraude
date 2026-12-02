@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from views.common import init_state, inject_css  # noqa: E402
 
-st.set_page_config(page_title="Deteção de fraude explicável", page_icon=":material/shield:",
+st.set_page_config(page_title="Deteção de fraude", page_icon=":material/shield:",
                    layout="wide", initial_sidebar_state="collapsed")
 inject_css()
 init_state()

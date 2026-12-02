@@ -174,7 +174,7 @@ with right:
                                      "Baixa o risco")
         st.altair_chart(
             alt.Chart(contrib).mark_bar(cornerRadiusEnd=3).encode(
-                x=alt.X("Contribuição:Q", title="Contribuição para a pontuação"),
+                x=alt.X("Contribuição:Q", title="Contribuição para o risco"),
                 y=alt.Y("Fator:N", title=None,
                         sort=alt.EncodingSortField("Contribuição", order="descending"),
                         axis=alt.Axis(labelLimit=260, labelOverlap=False)),

@@ -17,10 +17,10 @@ lift = meta["test_pr_auc"] / scores["isFraud"].mean()
 st.markdown(
     f"""
 <div class="hero">
-  <div class="eyebrow">Projeto de Machine Learning · Portfolio</div>
-  <div class="hero-title">Deteção de fraude explicável</div>
+  <div class="eyebrow">Projeto de Machine Learning</div>
+  <div class="hero-title">Deteção de fraude</div>
   <div class="lead">
-    Um sistema que atribui a cada transação uma <b>pontuação de risco</b>, decide quantos
+    Um sistema que atribui a cada transação uma <b>classificação de risco</b>, decide quantos
     alertas gerar com base em <b>custos</b> e explica cada alerta em <b>linguagem simples</b>,
     para que o analista saiba não só <i>o quê</i>, mas também <i>porquê</i>.
   </div>
@@ -61,9 +61,10 @@ steps = [
     ("Os dados",
      "30 dias simulados de pagamentos móveis (PaySim). Antes de treinar, removi colunas que "
      "revelavam a resposta: um erro comum que dá resultados falsamente perfeitos."),
-    ("A pontuação",
+    ("A classificação",
      "Um modelo LightGBM avalia cada transferência e levantamento: montante, hora, tipo e o "
-     "comportamento da conta que recebe o dinheiro. O resultado é uma probabilidade de fraude."),
+     "comportamento da conta que recebe o dinheiro. O resultado é uma probabilidade de fraude "
+     "e um nível de risco: alto, médio ou baixo."),
     ("O número de alertas",
      "Rever um alerta custa tempo; deixar escapar uma fraude custa dinheiro. O sistema escolhe "
      "quantos alertas gerar para minimizar o custo total, e a equipa pode ajustar."),
