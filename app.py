@@ -223,11 +223,11 @@ with why:
         alt.Chart(contrib).mark_bar(cornerRadiusEnd=3).encode(
             x=alt.X("SHAP:Q", title="Contribuição para a pontuação (SHAP, log-odds)"),
             y=alt.Y("Fator:N", sort=alt.EncodingSortField("SHAP", op="sum", order="descending"),
-                    title=None, axis=alt.Axis(labelLimit=260)),
+                    title=None, axis=alt.Axis(labelLimit=260, labelOverlap=False)),
             color=alt.Color("Efeito:N", scale=alt.Scale(
                 domain=["Aumenta o risco", "Reduz o risco"], range=[COLOR_UP, COLOR_DOWN]),
                 legend=alt.Legend(orient="bottom", title=None)),
             tooltip=["Fator", alt.Tooltip("SHAP:Q", format="+.2f")],
-        ).properties(height=36 * len(features)),
+        ).properties(height=alt.Step(30)),
         width="stretch",
     )
