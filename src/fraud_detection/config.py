@@ -25,3 +25,20 @@ RAW_DATA_FILE: Path = RAW_DATA_DIR / "PS_20174392719_1491204439457_log.csv"
 # --- Columns ----------------------------------------------------------------
 TIME_COL: str = "step"  # 1 step = 1 hour of simulated time
 TARGET_COL: str = "isFraud"
+
+# Fraud only occurs in these transaction types (see notebooks/01_eda.ipynb).
+MODEL_TYPES: tuple[str, ...] = ("TRANSFER", "CASH_OUT")
+
+# --- Temporal split (inclusive step ranges) -----------------------------------
+# Day d covers steps 24*d + 1 .. 24*(d + 1). Only days 0-16 are used for
+# train/val/test because legitimate volume collapses from day 17 onwards and the
+# fraud rate jumps 15-30x (EDA, section 7). Days 17-30 are kept apart as a
+# drift stress test that is never used for training or tuning.
+SPLIT_STEPS: dict[str, tuple[int, int]] = {
+    "train": (1, 264),  # days 0-10
+    "val": (265, 336),  # days 11-13
+    "test": (337, 408),  # days 14-16
+    "drift": (409, 743),  # days 17-30
+}
+
+FEATURES_FILE: Path = PROCESSED_DATA_DIR / "features.parquet"
