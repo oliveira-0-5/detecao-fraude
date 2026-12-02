@@ -142,9 +142,12 @@ h1, h2, h3, h4 {letter-spacing: -0.01em;}
 /* --- call-to-action links styled as buttons --- */
 .st-key-cta a, .st-key-cta2 a {border-radius: 8px; padding: .55rem 1rem;
     border: 1px solid #1d4ed8; justify-content: center;}
-.st-key-cta a {background: #1d4ed8;}
+.st-key-cta a {background: #1d4ed8 !important;}
+.st-key-cta a:hover, .st-key-cta a:focus {background: #1e3a8a !important;
+    border-color: #1e3a8a;}
 .st-key-cta a p, .st-key-cta a span {color: #ffffff !important; font-weight: 600;}
-.st-key-cta2 a {background: #ffffff;}
+.st-key-cta2 a {background: #ffffff !important;}
+.st-key-cta2 a:hover, .st-key-cta2 a:focus {background: #eef3ff !important;}
 .st-key-cta2 a p, .st-key-cta2 a span {color: #1d4ed8 !important; font-weight: 600;}
 
 /* --- alert queue --- */
