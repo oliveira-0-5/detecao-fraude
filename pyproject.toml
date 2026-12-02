@@ -39,3 +39,7 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Contains the Markdown report template: prose lines are intentionally long.
+"src/fraud_detection/evaluate.py" = ["E501"]

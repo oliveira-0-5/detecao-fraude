@@ -42,3 +42,14 @@ SPLIT_STEPS: dict[str, tuple[int, int]] = {
 }
 
 FEATURES_FILE: Path = PROCESSED_DATA_DIR / "features.parquet"
+
+# --- Business cost assumptions (explicit and deliberately simple) ------------
+# Every alert is reviewed by an analyst: ~10 minutes at ~30 EUR/hour = 5 EUR.
+# A missed fraud costs a fixed 500 EUR (typical order of magnitude for card/
+# mobile fraud losses plus handling). PaySim amounts are synthetic and inflated,
+# so a fixed loss is used instead of the transaction amount. Sensitivity to
+# this choice is reported in reports/resultados.md.
+COST_REVIEW: float = 5.0
+COST_MISSED_FRAUD: float = 500.0
+
+MAIN_MODEL: str = "lgbm_no_balance"

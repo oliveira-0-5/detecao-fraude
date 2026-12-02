@@ -42,6 +42,37 @@ FEATURE_SETS: dict[str, list[str]] = {
 UNDERSAMPLE_RATIO: int = 10  # legit rows kept per fraud
 
 
+class CalibratedModel:
+    """A fitted model plus Platt scaling: a logistic regression on the logit of
+    the model's score, fitted on the validation set.
+
+    Platt scaling is strictly monotonic, so it changes the probabilities but not
+    the ranking (PR-AUC and ROC-AUC are unchanged). With 2 parameters it cannot
+    overfit 786 validation frauds, unlike isotonic regression.
+    """
+
+    def __init__(self, model: object, features: list[str]) -> None:
+        self.model = model
+        self.features = features
+        self.platt = LogisticRegression(C=1e6, max_iter=1000)
+
+    def raw_score(self, X: pd.DataFrame) -> np.ndarray:
+        return self.model.predict_proba(X[self.features])[:, 1]  # type: ignore[attr-defined]
+
+    @staticmethod
+    def _logit(p: np.ndarray) -> np.ndarray:
+        p = np.clip(p, 1e-7, 1 - 1e-7)
+        return np.log(p / (1 - p)).reshape(-1, 1)
+
+    def fit_calibration(self, X: pd.DataFrame, y: pd.Series) -> "CalibratedModel":
+        self.platt.fit(self._logit(self.raw_score(X)), y)
+        return self
+
+    def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
+        """Calibrated fraud probability for each row (1-D array)."""
+        return self.platt.predict_proba(self._logit(self.raw_score(X)))[:, 1]
+
+
 def rule_score(df: pd.DataFrame) -> np.ndarray:
     """Rule baseline: flag every transaction that empties the origin account."""
     return df["drains_account"].to_numpy(dtype=float)

@@ -29,7 +29,7 @@ def set_style() -> None:
             "axes.labelcolor": TEXT_SECONDARY,
             "axes.titlecolor": TEXT_PRIMARY,
             "axes.titlesize": 12,
-            "axes.titleweight": "semibold",
+            "axes.titleweight": "bold",
             "axes.titlelocation": "left",
             "axes.spines.top": False,
             "axes.spines.right": False,
