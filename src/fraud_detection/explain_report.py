@@ -16,9 +16,10 @@ import pandas as pd
 import shap
 
 from fraud_detection.config import FEATURES_FILE, MAIN_MODEL, MODELS_DIR, REPORTS_DIR, SEED
-from fraud_detection.explain import FEATURE_LABELS_PT, FraudExplainer, fmt_number, fmt_percent
+from fraud_detection.explain import FraudExplainer
 from fraud_detection.models import CalibratedModel
 from fraud_detection.plotting import COLOR_LEGIT, save_fig, set_style
+from fraud_detection.reasons import FEATURE_LABELS_PT, fmt_number, fmt_percent
 
 GLOBAL_SAMPLE: int = 20_000
 

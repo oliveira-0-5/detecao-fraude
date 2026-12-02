@@ -1,0 +1,21 @@
+{
+  "model": "lgbm_no_balance",
+  "features": [
+    "is_transfer",
+    "hour",
+    "log_amount",
+    "dest_prev_count",
+    "dest_count_24h",
+    "dest_hours_since_last",
+    "log_amount_vs_dest_mean"
+  ],
+  "base_value": -7.646680113989595,
+  "threshold": 0.0032486348938040644,
+  "cost_review": 5.0,
+  "cost_missed_fraud": 500.0,
+  "min_threshold": 0.001,
+  "test_first_step": 337,
+  "test_last_step": 408,
+  "test_days": 3.0,
+  "test_pr_auc": 0.46137858837054957
+}

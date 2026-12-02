@@ -5,7 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from fraud_detection.explain import FraudExplainer, describe, fmt_number
+from fraud_detection.explain import FraudExplainer
+from fraud_detection.reasons import describe, fmt_number, fmt_percent
 
 FEATURES = ["is_transfer", "hour", "log_amount", "dest_prev_count"]
 
@@ -90,3 +91,21 @@ def test_reason_texts(feature: str, row: dict, increases: bool, expected: str) -
 def test_portuguese_number_format() -> None:
     assert fmt_number(1234567.891, 2) == "1 234 567,89"
     assert fmt_number(12) == "12"
+    assert fmt_percent(0.967) == "96,7 %"
+
+
+def test_reasons_module_does_not_import_shap() -> None:
+    """The dashboard relies on reasons.py staying lightweight."""
+    import ast
+    from pathlib import Path
+
+    import fraud_detection.reasons as reasons
+
+    tree = ast.parse(Path(reasons.__file__).read_text(encoding="utf-8"))
+    imported = {
+        alias.name.split(".")[0]
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Import | ast.ImportFrom)
+        for alias in (node.names if isinstance(node, ast.Import) else [ast.alias(node.module)])
+    }
+    assert not imported & {"shap", "lightgbm", "sklearn"}
