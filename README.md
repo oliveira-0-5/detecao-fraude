@@ -2,6 +2,8 @@
 
 Modelo que atribui a cada transação uma **pontuação de risco de fraude** e **explica cada alerta** em linguagem simples ("Feita de madrugada", "Montante 21× acima do que esta conta de destino costuma receber"). É acompanhado de um dashboard para analistas de fraude, com uma fila de alertas e um limiar ajustável que mostra, em tempo real, o custo operacional de cada escolha.
 
+**Demo:** [detecao-fraude.streamlit.app](https://detecao-fraude.streamlit.app/)
+
 > ⚠️ **Dados sintéticos (PaySim). Demonstração técnica.** Não representa clientes nem transações reais.
 
 ![Dashboard](reports/figures/12_dashboard.png)
