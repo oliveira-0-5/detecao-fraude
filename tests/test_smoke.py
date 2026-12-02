@@ -1,6 +1,16 @@
 """Smoke tests: the package imports and the configured paths are consistent."""
 
+from pathlib import Path
+
+import pytest
+
 from fraud_detection import config
+from fraud_detection.data import load_raw
+
+
+def test_load_raw_gives_clear_error_when_csv_missing(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError, match="Kaggle"):
+        load_raw(tmp_path / "missing.csv", use_cache=False)
 
 
 def test_project_root_contains_pyproject() -> None:
