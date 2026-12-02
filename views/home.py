@@ -3,8 +3,7 @@
 import streamlit as st
 
 from fraud_detection.dashboard import summarize_threshold
-from fraud_detection.reasons import fmt_number
-from views.common import DISCLAIMER, REPO_URL, TOTAL_PAYSIM_TRANSACTIONS, load_data
+from views.common import DISCLAIMER, TOTAL_PAYSIM_TRANSACTIONS, load_data
 
 scores, queue, meta = load_data()
 summary = summarize_threshold(
@@ -117,6 +116,3 @@ r3.markdown(
     'Os números mostram que o método funciona, não o desempenho esperado com dados '
     'reais.</div>',
     unsafe_allow_html=True)
-st.write("")
-st.caption(f"Código, análise e resultados completos: [{REPO_URL}]({REPO_URL}) · "
-           f"{fmt_number(len(scores))} transações no período de teste.")

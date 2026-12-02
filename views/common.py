@@ -25,7 +25,6 @@ from fraud_detection.dashboard import (  # noqa: E402
 )
 
 APP_DATA = ROOT / "app_data"
-REPO_URL = "https://github.com/oliveira-0-5/detecao-fraude"
 DISCLAIMER = "Dados sintéticos (PaySim). Demonstração técnica."
 TOTAL_PAYSIM_TRANSACTIONS = 6_362_620  # whole dataset, all types (EDA)
 DAYS = {14: (337, 360), 15: (361, 384), 16: (385, 408)}  # test period, inclusive steps
