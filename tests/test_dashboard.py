@@ -4,9 +4,13 @@ import numpy as np
 import pytest
 
 from fraud_detection.dashboard import (
-    slider_options,
+    capacity_for_threshold,
+    capacity_options,
+    risk_level,
+    strength_label,
     summarize_threshold,
     threshold_curve,
+    threshold_for_capacity,
     when_label,
 )
 from fraud_detection.evaluation import threshold_metrics
@@ -49,11 +53,31 @@ def test_no_alerts_costs_every_fraud(data) -> None:
     assert s.cost_per_day == s.cost_no_model_per_day == 500 * labels.sum()
 
 
-def test_slider_options_sorted_and_contain_validation_threshold() -> None:
-    opts = slider_options(0.001, 0.9, 40, include=0.0031831)
+def test_capacity_and_threshold_are_inverse() -> None:
+    scores = np.linspace(0, 1, 3001)[::-1]  # distinct scores
+    for per_day in (10, 100, 500):
+        thr = threshold_for_capacity(scores, per_day, days=3)
+        assert capacity_for_threshold(scores, thr, days=3) == pytest.approx(per_day)
+
+
+def test_capacity_beyond_data_alerts_everything_and_zero_alerts_nothing() -> None:
+    scores = np.array([0.9, 0.5, 0.1])
+    assert threshold_for_capacity(scores, 100, days=1) == pytest.approx(0.1)
+    assert np.isinf(threshold_for_capacity(scores, 0, days=1))
+
+
+def test_risk_levels_and_strength() -> None:
+    assert [risk_level(p) for p in (0.97, 0.5, 0.3, 0.1, 0.004)] == [
+        "Alto", "Alto", "Médio", "Médio", "Baixo"]
+    assert [strength_label(v) for v in (2.5, -1.0, 0.5, 0.05)] == [
+        "forte", "forte", "moderado", "ligeiro"]
+
+
+def test_capacity_options_include_optimum_and_respect_maximum() -> None:
+    opts = capacity_options(optimal=4652.3, max_capacity=9000)
+    assert 4650 in opts
+    assert max(opts) <= 9000
     assert opts == sorted(opts)
-    assert 0.0031831 in opts  # exact, not rounded
-    assert opts[0] == pytest.approx(0.001) and opts[-1] == pytest.approx(0.9)
 
 
 def test_when_label() -> None:

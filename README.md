@@ -135,9 +135,16 @@ Os detalhes estão em [reports/explicabilidade.md](reports/explicabilidade.md).
 
 ## 6. Dashboard
 
-O código está em [app.py](app.py) e corre sobre os 3 dias de teste.
-- **Slider do limiar:** mostra em tempo real os alertas por dia, as fraudes apanhadas, a precisão e o custo estimado. Os custos também são editáveis.
-- **Fila de alertas:** ordenada por risco. Ao clicar numa transação aparecem a probabilidade, as razões em texto e um gráfico das contribuições SHAP.
+O código está em [app.py](app.py) e corre sobre os 3 dias de teste. Está organizado em três separadores, um por tarefa:
+- **🚨 Rever alertas** (o trabalho do analista):
+  - a fila do dia, ordenada por risco (alto, médio ou baixo);
+  - ao clicar num alerta, aparecem as razões em linguagem simples, com a força de cada uma ("impacto forte"), e o que baixa o risco;
+  - o analista decide "fraude" ou "falso alerta", e só então a resposta do dataset é revelada.
+- **⚙️ Configurar sistema** (a decisão de gestão):
+  - a pergunta é *"quantos alertas consegue a equipa rever por dia?"*, e não uma probabilidade abstrata;
+  - mostra em tempo real as fraudes apanhadas, quantos alertas são mesmo fraude e o custo estimado;
+  - o ★ marca o ponto de custo mínimo, escolhido na validação, e os custos são editáveis.
+- **ℹ️ Como funciona:** dados, modelo e limitações, em linguagem simples.
 - **Leve por construção:** os valores SHAP são pré-calculados ([export_app_data.py](src/fraud_detection/export_app_data.py)). A app só lê 3,8 MB de ficheiros Parquet, sem carregar o modelo nem o SHAP, por isso cabe facilmente no limite de cerca de 1 GB do Streamlit Community Cloud.
 
 ## 7. Limitações
