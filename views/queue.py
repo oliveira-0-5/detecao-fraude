@@ -31,10 +31,9 @@ def select(tx_id: int) -> None:
     state.selected = tx_id
 
 
-def decide(tx_id: int, decision: str, next_id: int | None) -> None:
+def decide(tx_id: int, decision: str) -> None:
+    # Stay on the same alert so the analyst sees whether the decision was right.
     state.decisions[tx_id] = decision
-    if next_id is not None:
-        state.selected = next_id
 
 
 def show_more() -> None:
@@ -151,21 +150,24 @@ with right:
             b1, b2 = st.columns(2)
             b1.button("Confirmar fraude", key="decide_fraud", width="stretch",
                       icon=":material/flag:", type="primary",
-                      on_click=decide, args=(tx["tx_id"], "fraude", next_id))
+                      on_click=decide, args=(tx["tx_id"], "fraude"))
             b2.button("Falso alerta", key="decide_legit", width="stretch",
                       icon=":material/check_circle:",
-                      on_click=decide, args=(tx["tx_id"], "legitima", next_id))
-            st.caption("Depois de decidires, a resposta do dataset é revelada e passas ao "
-                       "alerta seguinte.")
+                      on_click=decide, args=(tx["tx_id"], "legitima"))
+            st.caption("Depois de decidires, a resposta do dataset é revelada aqui.")
         else:
             truth = "fraude" if tx["isFraud"] == 1 else "legitima"
             said = "fraude" if decision == "fraude" else "legítima"
             real = "fraude" if truth == "fraude" else "legítima"
             if decision == truth:
-                st.success(f"Decisão correta: marcaste como {said} e era {real}.",
+                st.success(f"**Decisão correta.** Marcaste como {said} e era {real}.",
                            icon=":material/task_alt:")
             else:
-                st.error(f"Marcaste como {said}, mas era {real}.", icon=":material/cancel:")
+                st.error(f"**Decisão errada.** Marcaste como {said}, mas era {real}.",
+                         icon=":material/cancel:")
+            if next_id is not None:
+                st.button("Alerta seguinte", key="next_alert", icon=":material/arrow_forward:",
+                          type="primary", on_click=select, args=(next_id,))
 
     with st.expander("Detalhe técnico: contribuição de cada fator (SHAP)"):
         contrib = pd.DataFrame({"Fator": [FEATURE_LABELS_PT[f] for f in features],

@@ -38,6 +38,14 @@ def test_queue_shows_reasons_and_decision_reveals_answer() -> None:
     at.button(key="decide_fraud").click().run()
     assert not at.exception
     assert "Decisões nesta sessão: <b>1</b>" in all_markdown(at)
+    # Feedback is shown on the same alert (no auto-advance)...
+    feedback = [s.value for s in at.success] + [e.value for e in at.error]
+    assert len(feedback) == 1 and "Decisão" in feedback[0]
+    # ...and the analyst moves on explicitly.
+    at.button(key="next_alert").click().run()
+    assert not at.exception
+    assert not at.success and not at.error
+    assert at.button(key="decide_fraud")  # next alert is still undecided
 
 
 def test_config_default_matches_report_and_capacity_changes_it() -> None:
